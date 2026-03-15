@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertex Studios</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#0f0f0f;
+  color:white;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 10%;
+  background:#111;
+  position:sticky;
+  top:0;
+}
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#00c8ff;
+}
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+}
+nav a:hover{
+  color:#00c8ff;
+}
+.hero{
+  height:80vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+}
+.hero h1{
+  font-size:48px;
+}
+.hero p{
+  opacity:0.8;
+}
+.btn{
+  margin-top:20px;
+  padding:12px 25px;
+  background:#00c8ff;
+  border:none;
+  border-radius:6px;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0px 5px 15px rgba(0,200,255,0.4);
+  text-decoration:none;
+  display:inline-block;
+}
+section{
+  padding:80px 10%;
+  text-align:center;
+}
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:40px;
+}
+.card{
+  background:#1a1a1a;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0px 10px 20px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-10px);
+}
+form{
+  display:flex;
+  flex-direction:column;
+  max-width:400px;
+  margin:0 auto;
+  text-align:left;
+}
+input, textarea{
+  padding:10px;
+  margin-bottom:15px;
+  border-radius:5px;
+  border:none;
+}
+textarea{
+  resize: vertical;
+  min-height:80px;
+}
+footer{
+  text-align:center;
+  padding:30px;
+  background:#111;
+  margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Vertex Studios</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Vertex Studios</h1>
+  <p>Professional Logos & Website Design</p>
+  <a href="#contact" class="btn">Get Started</a>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>
+    Vertex Studios is a creative design company focused on building modern websites and unique brand identities. We help businesses grow by creating clean websites, professional logos, and strong digital presence. Our goal is to turn ideas into beautiful and functional designs.
+  </p>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Website Design</h3>
+      <p>Modern responsive websites for businesses.</p>
+    </div>
+    <div class="card">
+      <h3>Logo Design</h3>
+      <p>Professional logos that represent your brand.</p>
+    </div>
+    <div class="card">
+      <h3>Brand Identity</h3>
+      <p>Colors, fonts, and design systems for your company.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form id="contactForm">
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" name="name" placeholder="John Doe" required>
+
+    <label for="company">Company Name:</label>
+    <input type="text" id="company" name="company" placeholder="My Company" required>
+
+    <label for="email">Your Email:</label>
+    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" placeholder="What do you need?" required></textarea>
+
+    <input type="submit" class="btn" value="Send">
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Vertex Studios</p>
+</footer>
+
+<script>
+// Smooth scroll for Get Started button
+document.querySelector('.hero .btn').addEventListener('click', function(e){
+  e.preventDefault();
+  document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Outlook professional email automation
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const company = document.getElementById('company').value;
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+
+  const body = `===== Vertex Studios Contact Form Submission =====%0A%0A` +
+               `Name: ${name}%0A` +
+               `Company: ${company}%0A` +
+               `Email: ${email}%0A%0A` +
+               `Message:%0A${message}%0A%0A` +
+               `=======================================`;
+
+  window.location.href = `mailto:koelikol@gmail.com?subject=Vertex Studios Contact Form&body=${body}`;
+});
+</script>
+
+</body>
+</html>
